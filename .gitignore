@@ -4,3 +4,4 @@ __pycache__/
 instance/assets.db
 migrations/
 .coverage
+week6-orm/.venv/

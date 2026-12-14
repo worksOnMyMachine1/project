@@ -21,7 +21,9 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
-    pass
+    created_at: Mapped[datetime] = mapped_column(
+            TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
+        )
 
 
 MYSQL_OPTIONS = {
@@ -42,9 +44,6 @@ class Company(Base):
     company_name: Mapped[str] = mapped_column(String(120))
     industry: Mapped[str] = mapped_column(String(80))
     headquarters_city: Mapped[str] = mapped_column(String(100))
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
-    )
     is_active: Mapped[bool] = mapped_column(Boolean, server_default=text("1"))
 
     portfolios: Mapped[list[Portfolio]] = relationship(
@@ -71,9 +70,6 @@ class Portfolio(Base):
     )
     portfolio_name: Mapped[str] = mapped_column(String(120))
     risk_strategy: Mapped[str] = mapped_column(String(80), server_default="Balanced")
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
-    )
 
     company: Mapped[Company] = relationship(back_populates="portfolios")
     assets: Mapped[list[Asset]] = relationship(
@@ -104,9 +100,6 @@ class Asset(Base):
     city: Mapped[str] = mapped_column(String(100))
     asset_value: Mapped[Decimal] = mapped_column(Numeric(15, 2))
     acquired_on: Mapped[date] = mapped_column(Date)
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
-    )
 
     portfolio: Mapped[Portfolio] = relationship(back_populates="assets")
     contracts: Mapped[list[Contract]] = relationship(
@@ -142,9 +135,6 @@ class Contract(Base):
     end_date: Mapped[date] = mapped_column(Date)
     premium: Mapped[Decimal] = mapped_column(Numeric(15, 2))
     status: Mapped[str] = mapped_column(String(20), server_default="Active")
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
-    )
     updated_at: Mapped[datetime | None] = mapped_column(DateTime)
 
     asset: Mapped[Asset] = relationship(back_populates="contracts")
@@ -174,8 +164,5 @@ class Payout(Base):
     payout_date: Mapped[date] = mapped_column(Date)
     amount: Mapped[Decimal] = mapped_column(Numeric(15, 2))
     payout_reason: Mapped[str] = mapped_column(String(180))
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP")
-    )
 
     contract: Mapped[Contract] = relationship(back_populates="payouts")

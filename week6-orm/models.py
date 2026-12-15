@@ -135,7 +135,11 @@ class Contract(Base):
     end_date: Mapped[date] = mapped_column(Date)
     premium: Mapped[Decimal] = mapped_column(Numeric(15, 2))
     status: Mapped[str] = mapped_column(String(20), server_default="Active")
-    updated_at: Mapped[datetime | None] = mapped_column(DateTime)
+    updated_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP,
+        server_default=text("CURRENT_TIMESTAMP"),
+        onupdate=text("CURRENT_TIMESTAMP"),
+)
 
     asset: Mapped[Asset] = relationship(back_populates="contracts")
     payouts: Mapped[list[Payout]] = relationship(
